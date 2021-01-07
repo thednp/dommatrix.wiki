@@ -2,5 +2,6 @@
 
 Sections:
 
-* [NPM Installation Guide](/NPM)
-* [CDN](/CDN)
+* [NPM Installation Guide](https://github.com/thednp/DOMMatrix/wiki/NPM)
+* [CDN](https://github.com/thednp/DOMMatrix/wiki/CDN)
+* [JavaScript API](https://github.com/thednp/DOMMatrix/wiki/JavaScript-API)
