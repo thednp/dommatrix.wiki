@@ -1,0 +1,1 @@
+Link available on [jsdelivr](https://www.jsdelivr.com/package/npm/dommatrix).
