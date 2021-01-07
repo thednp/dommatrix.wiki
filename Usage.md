@@ -19,7 +19,7 @@ let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 ```
 
 
-## Advanced API Examples**
+## Advanced API Examples
 
 
 ### Provide Values on Initialization
