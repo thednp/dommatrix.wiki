@@ -44,6 +44,16 @@ let myMatrix = CSSMatrix.fromMatrix(myTranlateMatrix)
 let myMatrix = CSSMatrix.fromArray([1,0.25,-0.25,1,0,0])
 ```
 
+### Provide valid CSS syntax
+
+```js
+// create a new CSSMatrix from any transform string
+let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+
+// regular transforms also supported
+let myMatrix = new CSSMatrix('translate(150px, 150px) rotate(0.5rad)')
+```
+
 ### Using Main Methods
 ```js
 // call methods to apply transformations
@@ -65,14 +75,8 @@ let myMatrix = new CSSMatrix().rotate(0,0,15)
 ### Manipulate The Matrix values
 
 ```js
-// reset the matrix to identity form
-// the equivalent of the CSS "transform: none"
-myMatrix.setIdentity()
-
 // replace existing matrix with values from array
-// it's best to use the above setIdentity() before
-// replacing the current matrix or feed from a 16 values Array
-CSSMatrix.feedFromArray(myMatrix, [1,0.25,-0.25,1,0,0])
+CSSMatrix.fromArray(myMatrix, [1,0.25,-0.25,1,0,0])
 
 // replace existing matrix with values from array
 // as if your're re-initializing the matrix
@@ -88,7 +92,8 @@ myMatrix = myMatrix.translate(15).skewX(45)
 // the result of the Rotate static method combined create
 // a third CSSMatrix instance that replaces the original
 // matrix entirely
-myMatrix = myMatrix.multiply(CSSMatrix.Rotate(0,45))
+identityMatrix = new CSSMatrix()
+myMatrix = myMatrix.multiply(CSSMatrix.Rotate(identityMatrix , 0,45, 0, 0))
 ```
 
 Calling the transform function instance methods (translate,rotate) after initialization will not change the instance *Object* unless you put the "=" sign between your instance name and the return of the call. Only `setIdentity` and `setMatrixValue` instance methods as well as the `feedFromArray` static method can do that.
@@ -100,19 +105,14 @@ Calling the transform function instance methods (translate,rotate) after initial
 let myMatrix = new CSSMatrix().translate(15).toString()
 
 // export to Array
+// if the matrix is 2D, the 2D matrix() function is used
 let myMatrix = new CSSMatrix().rotate(45).toArray()
-
-// if the matrix is 3D you can also export a transposed matrix array
-// which is compatible with the CSS syntax row major order representation
-let myMatrix = new CSSMatrix().translate(15,0,0).toArray(true)
 ```
 
 
 ### Adding Perspective To Matrix
 
 ```js
-import CSSMatrix from 'dommatrix'
-
 // perspective
 let perspective = 400
 
