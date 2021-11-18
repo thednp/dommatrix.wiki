@@ -80,7 +80,7 @@ The multiply method returns a new `CSSMatrix` which is the result of this matrix
 The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance.
 
 
-## setMatrixValue(*string*)
+## setMatrixValue(*any*)
 
 This method replaces the existing matrix with one computed in the browser. EG: `matrix(1,0.25,-0.25,1,0,0)`.
 
@@ -91,11 +91,7 @@ For simplicity reasons, this method expects only valid *matrix()* / *matrix3d()*
 Parameter:
 * The `source` parameter can be the *String* representing the CSS syntax of the matrix, which is also the result of `getComputedStyle()`.
 * The `source` can also be an *Array* resulted from `toArray()` method calls.
-
-
-## setIdentity()
-
-Set the current `CSSMatrix` instance to the identity form and returns it.
+* To make things even more crazy, the parameter also accepts other `CSSMatrix` or `DOMMatrix` instances.
 
 
 ## transformPoint(*point*)
@@ -116,19 +112,13 @@ Neither the matrix nor the original vector are altered. This method was in the [
 The `vector` parameter expects an *Object* with `x`, `y`, `z` and `w` components.
 
 
-## toArray(*transposed*)
+## toArray()
 
-Returns an *Array* containing all 16 elements which comprise the 3D matrix. The method can return either the elements in default column major order or row major order (what we call the *transposed* matrix, used by `toString`).
-
-If the matrix attribute `is2D` is `true`, the 6 elements array matrix is returned.
+Returns an *Array* containing all 16 elements which comprise the 3D matrix. All values are rounded up to 6 decimals and zeroed when smaller than epsilon. If the matrix attribute `is2D` is `true`, the 6 elements array matrix is returned.
 
 Other methods make use of this method to feed their output values from this matrix.
 
-The `transposed` parameter changes the order of the elements in the output. By default the column major order is used, which is the standard representation of a typical 4x4 3D transformation matrix, however the `CSS` syntax requires the row major order, so we can set this parameter to `true` to facilitate that.
-
-There are also *toFloat64Array()* and *toFloat32Array()* which return a new `Float64Array` / `Float32Array` containing all 6/16 elements which comprise the matrix. The elements are stored into the array as double-precision floating-point numbers (`Float64Array`) or single-precision floating-point numbers (`Float32Array`), in column-major (colexographical access access or "colex") order. These last two methods are not yet present in the prototype, but are ready to go.
-
-The result can be immediatelly fed as parameter for the initialization of a new matrix. 
+The result can be imediately fed as parameter for the initialization of a new matrix. 
 
 
 # Getters and Setters
@@ -147,22 +137,22 @@ A `Boolean` flag whose value is `true` if the matrix was initialized as a 2D mat
 
 The methods attached to the `CSSMatrix` *Object* but not included in the constructor prototype. Some methods aim to be equivalents while others provide utility.
 
-## fromMatrix(*m2*)
+## fromMatrix(*target*, *m2*)
 
-Creates a new mutable `CSSMatrix` object given an existing matrix or a `DOMMatrix` *Object* which provides the values for its properties. The `m2` parameter is the matrix instance passed into the method and neither this matrix or the one passed are modified.
+Creates a new mutable `CSSMatrix` object given an existing matrix instance or a `DOMMatrix` instance which provides the values for its properties. The `m2` parameter is the matrix instance passed into the method and neither this matrix or the one passed are modified.
 
 
-## fromArray(*array*)
+## fromArray(*target*, *array*)
 
-Creates a new mutable `CSSMatrix` object given an array of values. If the array has six values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown and returns the current matrix.
+Feed a `target` `CSSMatrix` instance given from an array of values. If the array has six values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown and returns the current matrix.
 
 The `array` parameter is the source to feed the values for the new matrix.
 
-There are two more methods *fromFloat64Array(array)* and *fromFloat32Array(array)* which are only aliases for `fromArray` for now, but will be updated accordingly once DOMMatrix API is final.
+There are two more methods *fromFloat64Array(array)* and *fromFloat32Array(array)* which are only aliases for `fromArray` for now, but will be updated accordingly once `DOMMatrix` API is final.
 
 
-## feedFromArray(*array*)
+## fromString(*target*, *string*)
 
-Feed a `CSSMatrix` object with the values of a 6/16 values array and returns the updated matrix.
+Feed a `target` `CSSMatrix` instance with a valid CSS transform string syntax.
 
 The `array` parameter is the source to feed the values for the new matrix.
