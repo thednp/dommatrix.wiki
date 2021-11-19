@@ -118,8 +118,14 @@ Returns an *Array* containing all 16 elements which comprise the 3D matrix. All 
 
 Other methods make use of this method to feed their output values from this matrix.
 
-The result can be imediately fed as parameter for the initialization of a new matrix. 
+The result can be immediately fed as parameter for the initialization of a new matrix.
 
+
+## toJSON()
+Returns a JSON representation of the `CSSMatrix` object, a standard *Object* that includes `{a,b,c,d,e,f}` and `{m11,m12,m13,..m44}` properties and
+excludes `is2D` & `isIdentity` properties.
+
+The result can be used by both `CSSMatrix` and `DOMMatrix` via the static method called `fromMatrix()`.
 
 # Getters and Setters
 
