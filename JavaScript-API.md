@@ -137,22 +137,20 @@ A `Boolean` flag whose value is `true` if the matrix was initialized as a 2D mat
 
 The methods attached to the `CSSMatrix` *Object* but not included in the constructor prototype. Some methods aim to be equivalents while others provide utility.
 
-## fromMatrix(*target*, *m2*)
+## fromMatrix(*m2*)
 
-Creates a new mutable `CSSMatrix` object given an existing matrix instance or a `DOMMatrix` instance which provides the values for its properties. The `m2` parameter is the matrix instance passed into the method and neither this matrix or the one passed are modified.
-
-
-## fromArray(*target*, *array*)
-
-Feed a `target` `CSSMatrix` instance given from an array of values. If the array has six values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown and returns the current matrix.
-
-The `array` parameter is the source to feed the values for the new matrix.
-
-There are two more methods *fromFloat64Array(array)* and *fromFloat32Array(array)* which are only aliases for `fromArray` for now, but will be updated accordingly once `DOMMatrix` API is final.
+Creates a new mutable `CSSMatrix` instance given an existing matrix instance or a `DOMMatrix` instance which provides the values for its properties. The `m2` parameter is the matrix instance passed into the method and neither this matrix or the one passed are modified.
 
 
-## fromString(*target*, *string*)
+## fromArray(*array*)
 
-Feed a `target` `CSSMatrix` instance with a valid CSS transform string syntax.
+Creates a new mutable `CSSMatrix` instance from an array of values. If the array has six values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown.
 
 The `array` parameter is the source to feed the values for the new matrix.
+
+
+## fromString(*string*)
+
+Creates a new mutable `CSSMatrix` instance from a valid CSS transform string syntax.
+
+The `string` parameter is the source string to be parsed and feed the matrix.
