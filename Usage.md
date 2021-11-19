@@ -70,13 +70,16 @@ let myMatrix = new CSSMatrix().rotate(15)
 
 // equivalent to 
 let myMatrix = new CSSMatrix().rotate(0,0,15)
+
+// also equivalent to 
+let myMatrix = new CSSMatrix().rotateAxisAngle(0,0,1,15)
 ```
 
 ### Manipulate The Matrix values
 
 ```js
-// replace existing matrix with values from array
-CSSMatrix.fromArray(myMatrix, [1,0.25,-0.25,1,0,0])
+// create matrix with values from array
+CSSMatrix.fromArray([1,0.25,-0.25,1,0,0])
 
 // replace existing matrix with values from array
 // as if your're re-initializing the matrix
@@ -92,8 +95,8 @@ myMatrix = myMatrix.translate(15).skewX(45)
 // the result of the Rotate static method combined create
 // a third CSSMatrix instance that replaces the original
 // matrix entirely
-identityMatrix = new CSSMatrix()
-myMatrix = myMatrix.multiply(CSSMatrix.Rotate(identityMatrix , 0,45, 0, 0))
+rotationMatrix = CSSMatrix.Rotate(0,45, 0, 0)
+myMatrix = myMatrix.multiply(rotationMatrix)
 ```
 
 Calling the transform function instance methods (translate,rotate) after initialization will not change the instance *Object* unless you put the "=" sign between your instance name and the return of the call. Only `setIdentity` and `setMatrixValue` instance methods as well as the `feedFromArray` static method can do that.
@@ -101,12 +104,16 @@ Calling the transform function instance methods (translate,rotate) after initial
 
 ### Exporting The Matrix
 ```js
-// export to the CSS syntax transform
+// export to the CSS transform string syntax
 let myMatrix = new CSSMatrix().translate(15).toString()
 
 // export to Array
-// if the matrix is 2D, the 2D matrix() function is used
+// if the matrix is 2D, the [a, b, c, d, e, f] matrix is exported
 let myMatrix = new CSSMatrix().rotate(45).toArray()
+
+// export to JSON
+// if the matrix is 2D, the 2D matrix() function is used
+let myMatrix = new CSSMatrix().rotate(45).toJSON()
 ```
 
 
