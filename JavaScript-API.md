@@ -114,16 +114,18 @@ The `vector` parameter expects an *Object* with `x`, `y`, `z` and `w` components
 
 ## toArray()
 
-Returns an *Array* containing all 16 elements which comprise the 3D matrix. All values are rounded up to 6 decimals and zeroed when smaller than epsilon. If the matrix attribute `is2D` is `true`, the 6 elements array matrix is returned.
+In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the matrix attribute `is2D` is `true`.
+
+All values are rounded up to 6 decimals and zeroed if smaller than epsilon (0.000001).
 
 Other methods make use of this method to feed their output values from this matrix.
 
 The result can be immediately fed as parameter for the initialization of a new matrix.
 
 
+
 ## toJSON()
-Returns a JSON representation of the `CSSMatrix` object, a standard *Object* that includes `{a,b,c,d,e,f}` and `{m11,m12,m13,..m44}` properties and
-excludes `is2D` & `isIdentity` properties.
+Returns a JSON representation of the `CSSMatrix` object, a standard *Object* that includes `{a,b,c,d,e,f}` and `{m11,m12,m13,..m44}` properties, including `is2D` & `isIdentity` properties.
 
 The result can be used by both `CSSMatrix` and `DOMMatrix` via the static method called `fromMatrix()`.
 
@@ -145,18 +147,30 @@ The methods attached to the `CSSMatrix` *Object* but not included in the constru
 
 ## fromMatrix(*m2*)
 
-Creates a new mutable `CSSMatrix` instance given an existing matrix instance or a `DOMMatrix` instance which provides the values for its properties. The `m2` parameter is the matrix instance passed into the method and neither this matrix or the one passed are modified.
+Creates a new mutable `CSSMatrix` instance given an existing matrix instance or a `DOMMatrix` instance which provides the values for its properties.
+
+The method also accepts JSON files resulted from both `CSSMatrix.toJSON()` and `DOMMatrix.toJSON()` instance calls, just like the *DOMMatrix* does.
+
+The `m2` parameter is the matrix instance or JSON object passed into the method and neither this matrix or the one passed are modified.
 
 
 ## fromArray(*array*)
 
-Creates a new mutable `CSSMatrix` instance from an array of values. If the array has six values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown.
+Creates a new mutable `CSSMatrix` instance from an array of values. If the array has 6 values, the result is a 2D matrix; if the array has 16 values, the result is a 3D matrix. Otherwise, a `console.error` is thrown.
 
 The `array` parameter is the source to feed the values for the new matrix.
+
+Both `Float64Array` and `Float32Array` are acceptable since this static method uses `Array.from`.
 
 
 ## fromString(*string*)
 
-Creates a new mutable `CSSMatrix` instance from a valid CSS transform string syntax.
+Creates a new mutable `CSSMatrix` instance from a valid CSS transform string syntax or what's called a `TransformList`.
 
 The `string` parameter is the source string to be parsed and feed the matrix.
+
+Some notes on the `fromString` static method:
+* will correctly validate the amount of values each transform function is supposed to have
+* will convert radian angles to degrees
+* will `parseFloat` all values
+* will **not** validate the unit each function type is supposed to have, for instance `rotate(15px)` will be accepted as `rotate(15deg)`, or `perspective(150%)` will be accepted as `perspective(150px)`, both cases are invalidated by the **DOMMatrix** constructor.
