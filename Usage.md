@@ -6,16 +6,16 @@ The initialization doesn't support CSS syntax strings with transform functions l
 import CSSMatrix from 'dommatrix'
 
 // init
-let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 ```
 
 OR 
 ```js
 // Node.js
-var CSSMatrix = require('dommatrix');
+const CSSMatrix = require('dommatrix');
 
 // init
-let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 ```
 
 
@@ -26,67 +26,66 @@ let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 
 ```js
 // the above are equivalent with providing the values are arguments
-let myMatrix = new CSSMatrix(1,0.25,-0.25,1,0,0)
+const myMatrix = new CSSMatrix(1,0.25,-0.25,1,0,0)
 
 // or by providing an Array, Float32Array, Float64Array
-let myMatrix = new CSSMatrix([1,0.25,-0.25,1,0,0])
+const myMatrix = new CSSMatrix([1,0.25,-0.25,1,0,0])
 ```
 
 ### Use Static Methods to Initialize
 
 ```js
-let myTranlateMatrix = new CSSMatrix(1,0,0,1,150,150)
-
 // fromMatrix will create a clone of the above matrix
-let myMatrix = CSSMatrix.fromMatrix(myTranlateMatrix)
+const myMatrix = CSSMatrix.fromMatrix(myTranlateMatrix)
 
 // create a new CSSMatrix from an Array, Float32Array, Float64Array
-let myMatrix = CSSMatrix.fromArray([1,0.25,-0.25,1,0,0])
+const myMatrix = CSSMatrix.fromArray([1,0.25,-0.25,1,0,0])
+
+// create a new CSSMatrix from a valid CSS transform syntax
+const myMatrix = CSSMatrix.fromString('perspective(400px) rotateX(0.5rad)')
 ```
 
 ### Provide valid CSS syntax
 
 ```js
 // create a new CSSMatrix from any transform string
-let myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 
 // regular transforms also supported
-let myMatrix = new CSSMatrix('translate(150px, 150px) rotate(0.5rad)')
+const myMatrix = new CSSMatrix('translate(150px, 150px) rotate(0.5rad)')
 ```
 
 ### Using Main Methods
 ```js
 // call methods to apply transformations
-let myMatrix = new CSSMatrix().translate(15)
+const myMatrix = new CSSMatrix().translate(15)
 
 // equivalent to 
-let myMatrix = new CSSMatrix().translate(15,0)
+const myMatrix = new CSSMatrix().translate(15,0)
 
 // equivalent to 
-let myMatrix = new CSSMatrix().translate(15,0,0)
+const myMatrix = new CSSMatrix().translate(15,0,0)
 
 // rotations work as expected
-let myMatrix = new CSSMatrix().rotate(15)
+const myMatrix = new CSSMatrix().rotate(15)
 
 // equivalent to 
 let myMatrix = new CSSMatrix().rotate(0,0,15)
 
 // also equivalent to 
-let myMatrix = new CSSMatrix().rotateAxisAngle(0,0,1,15)
+const myMatrix = new CSSMatrix().rotateAxisAngle(0,0,1,15)
 ```
 
 ### Manipulate The Matrix values
 
 ```js
-// create matrix with values from array
-CSSMatrix.fromArray([1,0.25,-0.25,1,0,0])
-
 // replace existing matrix with values from array
 // as if your're re-initializing the matrix
 myMatrix.setMatrixValue(1,0.25,-0.25,1,0,0)
 
 // apply additional transformations to an existing matrix
 // by calling instance methods
+// this is equivalent to DOMMatrix.translateSelf()
 myMatrix = myMatrix.translate(15).skewX(45)
 
 // apply additional transformations to an existing matrix
@@ -95,6 +94,7 @@ myMatrix = myMatrix.translate(15).skewX(45)
 // the result of the Rotate static method combined create
 // a third CSSMatrix instance that replaces the original
 // matrix entirely
+// this is equivalent to DOMMatrix.multiplySelf()
 rotationMatrix = CSSMatrix.Rotate(0,45, 0, 0)
 myMatrix = myMatrix.multiply(rotationMatrix)
 ```
