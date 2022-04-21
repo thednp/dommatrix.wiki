@@ -60,6 +60,15 @@ Specifies a skew transformation along the `y-axis` by the given angle. This matr
 The `angle` parameter sets the amount in degrees to skew.
 
 
+## skew(*x*, *y*)
+
+Specifies a skew transformation along both the `x-axis` and `y-axis`. This matrix is not modified.
+
+Parameters:
+* `x` the X axis component of the shear value.
+* `y` the Y axis component of the shear value.
+
+
 ## toString()
 
 Creates and returns a string representation of the matrix in CSS matrix syntax, using the appropriate CSS matrix notation.
@@ -112,16 +121,23 @@ Neither the matrix nor the original vector are altered. This method was in the [
 The `vector` parameter expects an *Object* with `x`, `y`, `z` and `w` components.
 
 
-## toArray()
+## toArray(is2D)
 
-In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the matrix attribute `is2D` is `true`.
-
-All values are rounded up to 6 decimals and zeroed if smaller than epsilon (0.000001).
+In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the given parameter `is2D` is `true`.
 
 Other methods make use of this method to feed their output values from this matrix.
 
 The result can be immediately fed as parameter for the initialization of a new matrix.
 
+
+## toFloat32Array(is2D)
+
+Returns a *Float32Array* containing elements which comprise the matrix. The method can return either the 16 elements or the 6 elements depending on the value of the `is2D` parameter.
+
+
+## toFloat64Array(is2D)
+
+Returns a *Float64Array* containing elements which comprise the matrix. The method can return either the 16 elements or the 6 elements depending on the value of the `is2D` parameter.
 
 
 ## toJSON()
@@ -129,7 +145,8 @@ Returns a JSON representation of the `CSSMatrix` object, a standard *Object* tha
 
 The result can be used by both `CSSMatrix` and `DOMMatrix` via the static method called `fromMatrix()`.
 
-# Getters and Setters
+
+# Getters
 
 ## isIdentity
 
