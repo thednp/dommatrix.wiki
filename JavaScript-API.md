@@ -93,13 +93,13 @@ The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance.
 
 This method replaces the existing matrix with one computed in the browser. EG: `matrix(1,0.25,-0.25,1,0,0)`.
 
-The method also accepts 6/16 elements *Float64Array* / *Float32Array* / *Array* values, the result of `CSSMatrix` => `toArray()` / `DOMMatrix` => `toFloat64Array()` / `toFloat32Array()`.
+The method also accepts 6/16 elements *Float64Array* / *Float32Array* / *Array* values, the result of `CSSMatrix` => `toFloat64Array()` / `DOMMatrix` => `toFloat64Array()` / `toFloat32Array()`.
 
 For simplicity reasons, this method expects only valid *matrix()* / *matrix3d()* string values, which means other transform functions like *translate()*, *rotate()* are not supported.
 
 Parameter:
 * The `source` parameter can be the *String* representing the CSS syntax of the matrix, which is also the result of `getComputedStyle()`.
-* The `source` can also be an *Array* resulted from `toArray()` method calls.
+* The `source` can also be an *Array* resulted from `toFloat64Array()` method calls.
 * To make things even more crazy, the parameter also accepts other `CSSMatrix` or `DOMMatrix` instances.
 
 
@@ -119,15 +119,6 @@ Transforms the specified vector using the matrix, returning a new `{x,y,z,w}` *O
 Neither the matrix nor the original vector are altered. This method was in the [original source](https://github.com/arian/CSSMatrix/) and I chose to keep it.
 
 The `vector` parameter expects an *Object* with `x`, `y`, `z` and `w` components.
-
-
-## toArray(is2D)
-
-In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the given parameter `is2D` is `true`.
-
-Other methods make use of this method to feed their output values from this matrix.
-
-The result can be immediately fed as parameter for the initialization of a new matrix.
 
 
 ## toFloat32Array(is2D)
@@ -178,6 +169,19 @@ Creates a new mutable `CSSMatrix` instance from an array of values. If the array
 The `array` parameter is the source to feed the values for the new matrix.
 
 Both `Float64Array` and `Float32Array` are acceptable since this static method uses `Array.from`.
+
+
+## toArray(*m*, *is2D*)
+
+In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the given parameter `is2D` is `true`.
+
+Other methods make use of this method to feed their output values from this matrix.
+
+The result can be immediately fed as parameter for the initialization of a new matrix.
+
+Parameter:
+* The `m` parameter can be a *DOMMatrix* / *CSSMatrix* instance, JSON objects resulted from both `CSSMatrix.toJSON()` and `DOMMatrix.toJSON()` instance calls, just like the *DOMMatrix* does.
+* The `is2D` parameter decides if the returned array should have 16 or 6 values.
 
 
 ## fromString(*string*)
