@@ -109,7 +109,7 @@ let myMatrix = new CSSMatrix().translate(15).toString()
 
 // export to Array
 // if the matrix is 2D, the [a, b, c, d, e, f] matrix is exported
-let myMatrix = new CSSMatrix().rotate(45).toArray()
+let myMatrix = new CSSMatrix().rotate(45).toFloat64Array()
 
 // export to JSON
 // if the matrix is 2D, the 2D matrix() function is used
