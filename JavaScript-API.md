@@ -113,14 +113,6 @@ The method is equivalent with `transformPoint()` method of the `DOMMatrix` const
 The `point` parameter expects a `DOMPoint` or an *Object* with `x`, `y`, `z` and `w` components.
 
 
-## transform(*vector*)
-
-Transforms the specified vector using the matrix, returning a new `{x,y,z,w}` *Object* comprising the transformed vector. 
-Neither the matrix nor the original vector are altered. This method was in the [original source](https://github.com/arian/CSSMatrix/) and I chose to keep it.
-
-The `vector` parameter expects an *Object* with `x`, `y`, `z` and `w` components.
-
-
 ## toFloat32Array(is2D)
 
 Returns a *Float32Array* containing elements which comprise the matrix. The method can return either the 16 elements or the 6 elements depending on the value of the `is2D` parameter.
