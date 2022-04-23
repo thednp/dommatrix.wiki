@@ -173,13 +173,11 @@ Both `Float64Array` and `Float32Array` are acceptable since this static method u
 
 ## toArray(*m*, *is2D*)
 
-In contrast with the `toFloat64Array` and `toFloat32Array`, which both always return a 16 elements array, our `toArray` instance method can return an *Array* of 6 elements if the given parameter `is2D` is `true`.
-
-Other methods make use of this method to feed their output values from this matrix.
+The static method used by `toFloat64Array` and `toFloat32Array` instance methods, and can return an *Array* of 6 elements if the given parameter `is2D` is `true`.
 
 The result can be immediately fed as parameter for the initialization of a new matrix.
 
-Parameter:
+Parameters:
 * The `m` parameter can be a *DOMMatrix* / *CSSMatrix* instance, JSON objects resulted from both `CSSMatrix.toJSON()` and `DOMMatrix.toJSON()` instance calls, just like the *DOMMatrix* does.
 * The `is2D` parameter decides if the returned array should have 16 or 6 values.
 
