@@ -1,6 +1,26 @@
 The initialization doesn't support CSS syntax strings with transform functions like `rotate()` or `translate()` only `matrix()` and `matrix3d()`, or 6/16 elements arrays.
 
 ## Basics
+
+**Version 2.0+:**
+```js
+// ES6+
+import CSSMatrix from '@thednp/dommatrix'
+
+// init
+const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+```
+
+OR 
+```js
+// Node.js
+const CSSMatrix = require('@thednp/dommatrix');
+
+// init
+const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
+```
+
+**Older versions:**
 ```js
 // ES6+
 import CSSMatrix from 'dommatrix'
