@@ -46,8 +46,6 @@ const myMatrix = new CSSMatrix('matrix(1,0.25,-0.25,1,0,0)')
 
 ```js
 // the above are equivalent with providing the values are arguments
-const myMatrix = new CSSMatrix(1,0.25,-0.25,1,0,0)
-
 // or by providing an Array, Float32Array, Float64Array
 const myMatrix = new CSSMatrix([1,0.25,-0.25,1,0,0])
 ```
