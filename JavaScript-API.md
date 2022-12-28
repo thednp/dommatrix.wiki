@@ -185,3 +185,23 @@ Some notes on the `fromString` static method:
 * will convert radian angles to degrees
 * will `parseFloat` all values
 * will **not** validate the unit each function type is supposed to have, for instance `rotate(15px)` will be accepted as `rotate(15deg)`, or `perspective(150%)` will be accepted as `perspective(150px)`, both cases are invalidated by the **DOMMatrix** constructor.
+
+## isCompatibleObject(object)
+Checks if an object is compatible with *CSSMatrix*, usually another *CSSMatrix* / *DOMMatrix* instance or the result of these instances `toJSON()` method call.
+
+## isCompatibleArray(array)
+Checks if an array is compatible with *CSSMatrix*, usually an array of 6/16 numbers, or the result of another *CSSMatrix* / *DOMMatrix* instance call for one of the `toFloat32Array()` / `toFloat64Array()` methods.
+
+
+/** Checks if an array is compatible with CSSMatrix */
+const isCompatibleArray = (array?: unknown): array is Matrix | Matrix3d | Float32Array | Float64Array => {
+  return (
+    (array instanceof Float64Array ||
+      array instanceof Float32Array ||
+      (Array.isArray(array) && array.every(x => typeof x === 'number'))) &&
+    [6, 16].some(x => array.length === x)
+  );
+};
+
+/** Checks if an object is compatible with CSSMatrix */
+const isCompatibleObject = (object?: unknown): object is CSSMatrix | DOMMatrix | JSONMatrix => {
