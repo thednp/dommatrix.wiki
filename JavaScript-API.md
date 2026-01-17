@@ -83,7 +83,7 @@ Depending on the value of `is2D`, the method will return the CSS matrix syntax i
 
 The multiply method returns a new `CSSMatrix` which is the result of this matrix multiplied by the passed matrix, with the passed matrix to the right. This matrix as well as the one passed are not modified.
 
-The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance.
+The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance. See [CSSMatrixInput](#CSSMatrixInput).
 
 
 ## Mutable Methods
@@ -115,7 +115,6 @@ Parameters:
 * `y` - The Y component of the scale value.
 * `z` - The Z component of the scale value.
 
-
 ### rotateAxisAngleSelf(*x*, *y*, *z*)
 Modifies the current matrix by post-multiplying it with a rotation matrix. This is the mutable version of `rotateAxisAngle()`.
 
@@ -126,12 +125,10 @@ Parameters:
 * `z` - The Z component of the axis vector.
 * `angle` - The angle of rotation about the axis vector, in degrees.
 
-
 ### skewXSelf(*angle*)
 Modifies the current matrix by post-multiplying it with a `skewX` matrix. This is the mutable version of `skewXSelf()`.
 
 The `angle` parameter stands for the angle amount in degrees to skew.
-
 
 ### skewYSelf(*angle*)
 Modifies the current matrix by post-multiplying it with a `skewX` matrix. This is the mutable version of `skewYSelf()`.
@@ -146,7 +143,7 @@ The `angle` parameter stands for the angle amount in degrees to skew.
 Modifies the current matrix by post-multiplying it with another matrix.
 This is the mutable version of `multiply()`.
 
-The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance.
+The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance. See [CSSMatrixInput](#CSSMatrixInput).
 
 
 ## Additional Methods
@@ -215,6 +212,7 @@ The method also accepts JSON files resulted from both `CSSMatrix.toJSON()` and `
 
 The `m2` parameter is the matrix instance or JSON object passed into the method and neither this matrix or the one passed are modified.
 
+See [CSSMatrixInput](#CSSMatrixInput).
 
 ### fromArray(*array*)
 
@@ -232,7 +230,7 @@ The static method used by `toFloat64Array` and `toFloat32Array` instance methods
 The result can be immediately fed as parameter for the initialization of a new matrix.
 
 Parameters:
-* The `m` parameter can be a *DOMMatrix* / *CSSMatrix* instance, JSON objects resulted from both `CSSMatrix.toJSON()` and `DOMMatrix.toJSON()` instance calls, just like the *DOMMatrix* does.
+* The `m` parameter can be a *DOMMatrix* / *CSSMatrix* instance, JSON objects resulted from both `CSSMatrix.toJSON()` and `DOMMatrix.toJSON()` instance calls, just like the *DOMMatrix* does. See [CSSMatrixInput](#CSSMatrixInput).
 * The `is2D` parameter decides if the returned array should have 16 or 6 values.
 
 
@@ -264,6 +262,46 @@ const isCompatibleArray = (array?: unknown): array is Matrix | Matrix3d | Float3
     [6, 16].some(x => array.length === x)
   );
 };
+```
+
+## CSSMatrixInput
+
+The **CSSMatrix** class is very permissive in terms of acceptable parameter values:
+
+```ts
+/** All CSSMatrix compatible initialization values. */
+export type CSSMatrixInput =
+  | string // matrix(a, b, c, d, e, f) / matrix3d(m11,m12,m13,m14,m21,m22,m23,m24,m31,m32,m33,m34,m41,m42,m43,m44)
+  | number[] // an array with unidentified amount of numbers
+  | Matrix
+  | Matrix3d
+  | CSSMatrix
+  | DOMMatrix
+  | JSONMatrix
+  | Float32Array
+  | Float64Array;
+
+/** The result of **CSSMatrix.toJSON()** / **DOMMatrix.toJSON()** instance calls. */
+export interface JSONMatrix {
+  m11: number; m12: number; m13: number; m14: number;
+  m21: number; m22: number; m23: number; m24: number;
+  m31: number; m32: number; m33: number; m34: number;
+  m41: number; m42: number; m43: number; m44: number;
+  a: number; b: number; c: number; d: number; e: number; f: number;
+  is2D: boolean;
+  isIdentity: boolean;
+}
+
+/** An array of 6 numbers representing a 2D matrix. */
+export type Matrix = [number, number, number, number, number, number];
+
+/** An array of 16 numbers representing a 3D matrix. */
+export type Matrix3d = [
+  number, number, number, number,
+  number, number, number, number,
+  number, number, number, number,
+  number, number, number, number,
+];
 ```
 
 ## When to Use Which
