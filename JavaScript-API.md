@@ -85,6 +85,9 @@ The multiply method returns a new `CSSMatrix` which is the result of this matrix
 
 The `m2` parameter is expecting a `CSSMatrix` or `DOMMatrix` instance.
 
+
+## Mutable Methods
+
 ### translateSelf(*x*, *y*, *z*)
 Modifies the current matrix by post-multiplying it with a translation matrix. This is the mutable version of `translate()`.
 
