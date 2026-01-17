@@ -42,6 +42,8 @@ const CSSMatrix = require("dommatrix");
 const myMatrix = new CSSMatrix("matrix(1,0.25,-0.25,1,0,0)");
 ```
 
+Check the [CSSMatrixInput](https://github.com/thednp/dommatrix/wiki/JavaScript-API#CSSMatrixInput) to learn more.
+
 ## Advanced API Examples
 
 ### Provide Values on Initialization
