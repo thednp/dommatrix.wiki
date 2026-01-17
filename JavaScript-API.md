@@ -265,3 +265,19 @@ const isCompatibleArray = (array?: unknown): array is Matrix | Matrix3d | Float3
   );
 };
 ```
+
+## When to Use Which
+
+Use **Mutable Methods** When:
+
+* You're doing many transformations in a loop
+* Memory is constrained
+* You don't need to preserve previous states
+* Performance is critical
+
+Use **Immutable Methods** When:
+
+* You need to preserve previous matrix states
+* You're doing occasional transformations
+* You want to avoid side effects
+* Debugging is important
